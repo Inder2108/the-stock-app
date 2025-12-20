@@ -40,7 +40,7 @@ function App() {
       try {
         const res = await axios.get('http://localhost:3001/stocks');
         let sum = 0;
-        res.data.map(stock => stock.avg_price * stock.qty).forEach(invested => {
+        res.data.map(stock => stock.avg_price_total * stock.qty_total).forEach(invested => {
           sum += invested;
         });
 
@@ -48,17 +48,17 @@ function App() {
         let overallInvested = 0;
 
         res.data.forEach(stock => {
-          const invested = stock.avg_price * stock.qty;
+          const invested = stock.avg_price_total * stock.qty_total;
           stock.invested = invested;
           stock.weightage = ((invested) / sum) * 100;
-          stock.current_weightage = ((stock.current_price * stock.qty) / sum) * 100;
-          stock.profit_loss = (stock.current_price - stock.avg_price) * stock.qty;
+          stock.current_weightage = ((stock.current_price * stock.qty_total) / sum) * 100;
+          stock.profit_loss = (stock.current_price - stock.avg_price_total) * stock.qty_total;
           overallProfitLoss += stock.profit_loss;
           overallInvested += invested;
         });
 
         res.data.forEach(stock => {
-          stock.profit_loss_percent = (stock.profit_loss / (stock.avg_price * stock.qty)) * 100;
+          stock.profit_loss_percent = (stock.profit_loss / (stock.avg_price_total * stock.qty_total)) * 100;
         });
 
         // Last row with combined stats

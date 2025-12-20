@@ -4,7 +4,7 @@ import { AppContext } from "../../AppContext";
 import axios from "axios";
 
 const StockAddEditForm = () => {
-    const { isOpen, isEdit, form, setForm, setIsOpen } = useContext(AppContext);
+    const { isOpen, isEdit, form, setForm, setIsOpen, setRows, rows } = useContext(AppContext);
 
     const handleChange = (e) => {
         setForm({ ...form, [e.target.name]: e.target.value });
@@ -27,10 +27,10 @@ const StockAddEditForm = () => {
                 avg_price: Number(form.avgPrice),
             };
 
-            const res = await axios.post('http://localhost:5000/add-stock', payload);
+            const res = await axios.post('http://localhost:3001/add-stock', payload);
             setRows([...rows, res.data.item]);
             setForm({ ticker: '', qty: '', avgPrice: '' });
-            onClose();
+            handleClose();
         } catch (err) {
             console.error(err);
         }

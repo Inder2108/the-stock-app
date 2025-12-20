@@ -12,7 +12,7 @@ export const AppContextProvider = ({ children }) => {
     const [sortDirection, setSortDirection] = useState("ASC");
 
     return (
-        <AppContext.Provider value={{ rows, form, loading, isOpen, isEdit, sortBy, sortDirection, setRows, setForm, setLoading, setIsOpen, setIsEdit, setSortBy, setSortDirection }}>
+        <AppContext.Provider value={{ rows, form, loading, isOpen, isEdit, sortBy, sortDirection, setRows, setForm, setLoading, setIsOpen, setIsEdit, setSortBy, setSortDirection, setRows }}>
             {children}
         </AppContext.Provider>
     );

@@ -12,6 +12,7 @@ dist
 dist-ssr
 *.local
 data.json
+credentials.js
 
 # Editor directories and files
 .vscode/*
@@ -25,3 +26,10 @@ data.json
 *.sw?
 
 package-lock.json
+
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
