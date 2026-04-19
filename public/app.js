@@ -513,6 +513,43 @@ function renderDetail(data) {
       </div>
       <div class="chart-container"><canvas id="chart-price"></canvas></div>
     </div>` : ''}
+
+    <!-- AI: Documents & Analysis -->
+    <div class="section-card" id="ai-docs-card">
+      <div class="section-card-header">
+        <div class="section-card-icon icon-purple">📄</div>
+        <div><h2>Documents & AI Analysis</h2><div class="subtitle">Upload PDFs for local-LLM analysis (review → accept)</div></div>
+      </div>
+      <div class="ai-upload-row">
+        <label class="btn btn-primary" for="pdf-input">+ Upload PDF</label>
+        <input type="file" id="pdf-input" accept="application/pdf" hidden>
+        <span class="ai-hint">Runs locally via MLX + google/gemma-4-e4b-it.</span>
+      </div>
+      <div id="ai-pending"></div>
+      <div id="ai-accepted"></div>
+    </div>
+
+    <!-- AI: Timeline -->
+    <div class="section-card" id="ai-timeline-card">
+      <div class="section-card-header">
+        <div class="section-card-icon icon-cyan">🕒</div>
+        <div><h2>Chronological Timeline</h2><div class="subtitle">Events synthesized from accepted analyses</div></div>
+      </div>
+      <div id="ai-timeline"></div>
+    </div>
+
+    <!-- AI: Evaluate -->
+    <div class="section-card" id="ai-evaluate-card">
+      <div class="section-card-header">
+        <div class="section-card-icon icon-emerald">🧠</div>
+        <div><h2>AI Evaluate</h2><div class="subtitle">Long-form investment evaluation across 11 criteria</div></div>
+      </div>
+      <div class="ai-upload-row">
+        <button class="btn btn-primary" id="ai-evaluate-btn">Run AI Evaluate</button>
+        <span class="ai-hint" id="ai-evaluate-meta"></span>
+      </div>
+      <div id="ai-evaluate"></div>
+    </div>
   `;
 
     // Render charts after DOM update
@@ -523,6 +560,7 @@ function renderDetail(data) {
         if (fin.quarterly_pnl) renderQuarterlyChart(fin);
         if (fin.balance_sheet) renderBalanceSheetChart(fin);
         if (fin.price) renderPriceChart(fin);
+        wireAiSections(data.code);
     });
 }
 
@@ -720,6 +758,265 @@ function buildTable(containerId, dates, rowDefs) {
     }
     html += '</tbody></table>';
     container.innerHTML = html;
+}
+
+// ─── AI Analysis Section ───
+
+const EVALUATE_LABELS = {
+    good_entry_point: 'Good Entry Point',
+    good_exit_point: 'Good Exit Point',
+    risk: 'Risk',
+    reason_for_entry: 'Reason for Entry',
+    reason_for_exit: 'Reason for Exit',
+    moat: 'MOAT / Competitive Advantage',
+    management_quality: 'Management Quality',
+    financial_health: 'Financial Health',
+    growth_prospects: 'Growth Prospects',
+    valuation: 'Valuation',
+    red_flags: 'Red Flags',
+    overall: 'Overall',
+};
+
+function escapeHtml(s) {
+    if (s == null) return '';
+    return String(s)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+function renderAnalysisBody(analysis) {
+    if (!analysis) return '<div class="ai-empty">No analysis available.</div>';
+    const list = (items) => (items && items.length)
+        ? `<ul>${items.map((x) => `<li>${escapeHtml(x)}</li>`).join('')}</ul>`
+        : '<div class="ai-empty">—</div>';
+    const events = (analysis.events || []).map((ev) => `
+        <li>
+            <span class="ai-evt-date">${escapeHtml(ev.date || '')}</span>
+            <span class="ai-evt-title">${escapeHtml(ev.title || '')}</span>
+            <span class="ai-evt-importance ai-evt-${escapeHtml(ev.importance || 'medium')}">${escapeHtml(ev.importance || 'medium')}</span>
+            <div class="ai-evt-desc">${escapeHtml(ev.description || '')}</div>
+        </li>
+    `).join('');
+    return `
+        <div class="ai-section"><div class="ai-section-title">Summary</div>
+            <p>${escapeHtml(analysis.summary) || '<span class="ai-empty">—</span>'}</p></div>
+        <div class="ai-section"><div class="ai-section-title">Key Points</div>
+            ${list(analysis.key_points)}</div>
+        <div class="ai-section"><div class="ai-section-title">Financial Highlights</div>
+            ${list(analysis.financial_highlights)}</div>
+        <div class="ai-section"><div class="ai-section-title">Risks</div>
+            ${list(analysis.risks)}</div>
+        <div class="ai-section"><div class="ai-section-title">Opportunities</div>
+            ${list(analysis.opportunities)}</div>
+        <div class="ai-section"><div class="ai-section-title">Events</div>
+            ${events ? `<ul class="ai-events">${events}</ul>` : '<div class="ai-empty">—</div>'}</div>
+        <div class="ai-section ai-meta">
+            <span>Sentiment: <b>${escapeHtml(analysis.sentiment || 'neutral')}</b></span>
+            ${analysis.truncated ? '<span class="ai-warn">Text was truncated before analysis</span>' : ''}
+        </div>
+    `;
+}
+
+function renderPending(list, code) {
+    const el = document.getElementById('ai-pending');
+    if (!el) return;
+    if (!list.length) {
+        el.innerHTML = '';
+        return;
+    }
+    el.innerHTML = `
+        <h3 class="ai-list-title">Pending Review (${list.length})</h3>
+        ${list.map((r) => `
+            <div class="ai-card ai-card-pending" data-id="${escapeHtml(r.id)}">
+                <div class="ai-card-head">
+                    <div>
+                        <div class="ai-card-title">${escapeHtml(r.filename || r.source || r.id)}</div>
+                        <div class="ai-card-sub">${escapeHtml(r.pageCount || 0)} pages · ${new Date(r.createdAt).toLocaleString()}</div>
+                    </div>
+                    <div class="ai-card-actions">
+                        <button class="btn btn-primary ai-accept" data-id="${escapeHtml(r.id)}">Accept</button>
+                        <button class="btn btn-danger ai-reject" data-id="${escapeHtml(r.id)}">Reject</button>
+                    </div>
+                </div>
+                <div class="ai-card-body">${renderAnalysisBody(r.analysis)}</div>
+            </div>
+        `).join('')}
+    `;
+    el.querySelectorAll('.ai-accept').forEach((b) => b.addEventListener('click', () => acceptAnalysis(code, b.dataset.id)));
+    el.querySelectorAll('.ai-reject').forEach((b) => b.addEventListener('click', () => rejectAnalysis(code, b.dataset.id)));
+}
+
+function renderAccepted(list, code) {
+    const el = document.getElementById('ai-accepted');
+    if (!el) return;
+    if (!list.length) {
+        el.innerHTML = '<div class="ai-empty" style="padding:1rem 0;">No accepted analyses yet.</div>';
+        return;
+    }
+    el.innerHTML = `
+        <h3 class="ai-list-title">Analyzed Data (${list.length})</h3>
+        ${list.map((r) => `
+            <details class="ai-card ai-card-accepted" data-id="${escapeHtml(r.id)}">
+                <summary>
+                    <div class="ai-card-title">${escapeHtml(r.filename || r.source || r.id)}</div>
+                    <div class="ai-card-sub">Accepted ${new Date(r.acceptedAt || r.createdAt).toLocaleString()}</div>
+                    <button class="btn btn-danger ai-delete" data-id="${escapeHtml(r.id)}" title="Delete">✕</button>
+                </summary>
+                <div class="ai-card-body">${renderAnalysisBody(r.analysis)}</div>
+            </details>
+        `).join('')}
+    `;
+    el.querySelectorAll('.ai-delete').forEach((b) => b.addEventListener('click', (e) => {
+        e.preventDefault();
+        deleteAccepted(code, b.dataset.id);
+    }));
+}
+
+function renderTimeline(events) {
+    const el = document.getElementById('ai-timeline');
+    if (!el) return;
+    if (!events.length) {
+        el.innerHTML = '<div class="ai-empty" style="padding:1rem 0;">No dated events yet. Upload & accept a PDF to populate.</div>';
+        return;
+    }
+    el.innerHTML = `
+        <ol class="ai-timeline">
+            ${events.map((ev) => `
+                <li class="ai-timeline-item ai-evt-${escapeHtml(ev.importance || 'medium')}">
+                    <div class="ai-tl-date">${escapeHtml(ev.date)}</div>
+                    <div class="ai-tl-body">
+                        <div class="ai-tl-title">${escapeHtml(ev.title)}</div>
+                        <div class="ai-tl-desc">${escapeHtml(ev.description)}</div>
+                        <div class="ai-tl-src">Source: ${escapeHtml(ev.source)}</div>
+                    </div>
+                </li>
+            `).join('')}
+        </ol>
+    `;
+}
+
+function renderEvaluate(record) {
+    const el = document.getElementById('ai-evaluate');
+    const meta = document.getElementById('ai-evaluate-meta');
+    if (!el) return;
+    if (!record || !record.evaluation) {
+        el.innerHTML = '<div class="ai-empty" style="padding:1rem 0;">No AI Evaluate yet. Click "Run AI Evaluate" to generate.</div>';
+        if (meta) meta.textContent = '';
+        return;
+    }
+    if (meta) meta.textContent = `Generated ${new Date(record.generatedAt).toLocaleString()} · ${record.model || ''}`;
+    const ev = record.evaluation;
+    const order = [
+        'overall', 'good_entry_point', 'good_exit_point', 'reason_for_entry',
+        'reason_for_exit', 'risk', 'red_flags', 'moat',
+        'management_quality', 'financial_health', 'growth_prospects', 'valuation',
+    ];
+    const rows = order.filter((k) => ev[k]).map((k) => {
+        const v = ev[k];
+        const verdict = typeof v === 'string' ? v : v.verdict || '';
+        const reasoning = typeof v === 'string' ? '' : v.reasoning || '';
+        return `
+            <div class="ai-eval-row ai-eval-${escapeHtml(k)}">
+                <div class="ai-eval-label">${escapeHtml(EVALUATE_LABELS[k] || k)}</div>
+                <div class="ai-eval-verdict">${escapeHtml(verdict)}</div>
+                <div class="ai-eval-reasoning">${escapeHtml(reasoning)}</div>
+            </div>
+        `;
+    }).join('');
+    el.innerHTML = `<div class="ai-eval-grid">${rows}</div>`;
+}
+
+async function loadAnalyses(code) {
+    const { pending, accepted } = await api(`/companies/${code}/analyses`);
+    renderPending(pending, code);
+    renderAccepted(accepted, code);
+    const { events } = await api(`/companies/${code}/timeline`);
+    renderTimeline(events);
+}
+
+async function loadEvaluate(code) {
+    try {
+        const record = await api(`/companies/${code}/ai-evaluate`);
+        renderEvaluate(record);
+    } catch {
+        renderEvaluate(null);
+    }
+}
+
+async function uploadPdf(code, file) {
+    const fd = new FormData();
+    fd.append('pdf', file);
+    showLoading('Analyzing PDF with local LLM… this can take a minute.');
+    try {
+        const res = await fetch(`/api/companies/${code}/pdfs`, { method: 'POST', body: fd });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'Upload failed');
+        showToast(`Analyzed ${file.name} — review below`);
+        await loadAnalyses(code);
+    } catch (err) {
+        showToast(err.message, 'error');
+    } finally {
+        hideLoading();
+    }
+}
+
+async function acceptAnalysis(code, id) {
+    showLoading('Accepting…');
+    try {
+        await api(`/companies/${code}/analyses/${id}/accept`, { method: 'POST' });
+        showToast('Accepted');
+        await loadAnalyses(code);
+    } catch (err) {
+        showToast(err.message, 'error');
+    } finally { hideLoading(); }
+}
+
+async function rejectAnalysis(code, id) {
+    if (!confirm('Discard this analysis?')) return;
+    try {
+        await api(`/companies/${code}/analyses/${id}/reject`, { method: 'POST' });
+        showToast('Discarded');
+        await loadAnalyses(code);
+    } catch (err) { showToast(err.message, 'error'); }
+}
+
+async function deleteAccepted(code, id) {
+    if (!confirm('Delete this accepted analysis?')) return;
+    try {
+        await api(`/companies/${code}/analyses/${id}`, { method: 'DELETE' });
+        showToast('Deleted');
+        await loadAnalyses(code);
+    } catch (err) { showToast(err.message, 'error'); }
+}
+
+async function runAiEvaluate(code) {
+    showLoading('Running AI Evaluate locally… this can take a minute.');
+    try {
+        const res = await fetch(`/api/companies/${code}/ai-evaluate`, { method: 'POST' });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || 'AI Evaluate failed');
+        renderEvaluate(data);
+        showToast('AI Evaluate ready');
+    } catch (err) {
+        showToast(err.message, 'error');
+    } finally { hideLoading(); }
+}
+
+function wireAiSections(code) {
+    const pdfInput = document.getElementById('pdf-input');
+    if (pdfInput) {
+        pdfInput.addEventListener('change', async () => {
+            const file = pdfInput.files?.[0];
+            if (!file) return;
+            await uploadPdf(code, file);
+            pdfInput.value = '';
+        });
+    }
+    const evalBtn = document.getElementById('ai-evaluate-btn');
+    if (evalBtn) evalBtn.addEventListener('click', () => runAiEvaluate(code));
+
+    loadAnalyses(code);
+    loadEvaluate(code);
 }
 
 // ─── Init ───

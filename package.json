@@ -1,7 +1,7 @@
 {
     "name": "simple-screening",
     "version": "1.0.0",
-    "description": "Multi-company stock screening dashboard with Playwright scraping",
+    "description": "Multi-company stock screening dashboard with Playwright scraping and local LLM (MLX) document analysis",
     "type": "module",
     "scripts": {
         "start": "node server.js",
@@ -9,6 +9,8 @@
     },
     "dependencies": {
         "express": "^5.1.0",
+        "multer": "^1.4.5-lts.2",
+        "pdfjs-dist": "^4.7.76",
         "xlsx": "^0.18.5"
     }
 }
