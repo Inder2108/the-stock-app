@@ -1,0 +1,1505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MARUTI GLOBAL INDUSTRIES LTD — Company Report</title>
+    <meta name="description" content="Financial report and analysis for MARUTI GLOBAL INDUSTRIES LTD including shareholding pattern, equity capital, P&L, balance sheet, and cash flow data.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <style>
+        :root {
+            --bg-primary: #0a0f1e;
+            --bg-secondary: #111827;
+            --bg-card: #1a2234;
+            --bg-card-hover: #1f2a40;
+            --border: #2a3550;
+            --text-primary: #f0f4f8;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --accent-blue: #3b82f6;
+            --accent-purple: #8b5cf6;
+            --accent-cyan: #06b6d4;
+            --accent-emerald: #10b981;
+            --accent-amber: #f59e0b;
+            --accent-rose: #f43f5e;
+            --accent-pink: #ec4899;
+            --gradient-primary: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            --gradient-secondary: linear-gradient(135deg, #06b6d4, #10b981);
+            --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.4);
+            --shadow-glow: 0 0 30px rgba(59, 130, 246, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Animated background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(ellipse at 20% 50%, rgba(59, 130, 246, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(139, 92, 246, 0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 80%, rgba(6, 182, 212, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 3rem 2rem;
+            background: var(--bg-card);
+            border-radius: 24px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-primary);
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+        }
+
+        .meta-grid {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+        }
+
+        .meta-item {
+            background: rgba(59, 130, 246, 0.08);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            padding: 1rem 1.5rem;
+            border-radius: 16px;
+            text-align: center;
+            min-width: 160px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .meta-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(59, 130, 246, 0.15);
+        }
+
+        .meta-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-muted);
+            margin-bottom: 0.25rem;
+        }
+
+        .meta-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-blue);
+        }
+
+        /* Section cards */
+        .section {
+            background: var(--bg-card);
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-lg);
+            transition: border-color 0.3s;
+        }
+
+        .section:hover {
+            border-color: rgba(59, 130, 246, 0.3);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .section-icon.blue { background: rgba(59, 130, 246, 0.15); }
+        .section-icon.purple { background: rgba(139, 92, 246, 0.15); }
+        .section-icon.cyan { background: rgba(6, 182, 212, 0.15); }
+        .section-icon.emerald { background: rgba(16, 185, 129, 0.15); }
+        .section-icon.amber { background: rgba(245, 158, 11, 0.15); }
+
+        .section h2 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+        }
+
+        .section-subtitle {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 0.15rem;
+        }
+
+        /* Charts */
+        .chart-container {
+            position: relative;
+            height: 350px;
+            margin: 1rem 0;
+        }
+
+        /* Data Tables */
+        .data-table-wrapper {
+            overflow-x: auto;
+            margin-top: 1.5rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+
+        thead th {
+            background: rgba(59, 130, 246, 0.08);
+            padding: 0.75rem 1rem;
+            text-align: right;
+            font-weight: 600;
+            color: var(--text-secondary);
+            white-space: nowrap;
+            border-bottom: 2px solid var(--border);
+        }
+
+        thead th:first-child {
+            text-align: left;
+            position: sticky;
+            left: 0;
+            background: rgba(59, 130, 246, 0.12);
+            z-index: 1;
+        }
+
+        tbody td {
+            padding: 0.6rem 1rem;
+            text-align: right;
+            border-bottom: 1px solid rgba(42, 53, 80, 0.5);
+            color: var(--text-secondary);
+            white-space: nowrap;
+        }
+
+        tbody td:first-child {
+            text-align: left;
+            font-weight: 500;
+            color: var(--text-primary);
+            position: sticky;
+            left: 0;
+            background: var(--bg-card);
+            z-index: 1;
+        }
+
+        tbody tr:hover td {
+            background: rgba(59, 130, 246, 0.04);
+        }
+
+        tbody tr:hover td:first-child {
+            background: rgba(59, 130, 246, 0.08);
+        }
+
+        .val-positive { color: var(--accent-emerald); }
+        .val-negative { color: var(--accent-rose); }
+
+        /* Note banner */
+        .note-banner {
+            background: rgba(245, 158, 11, 0.08);
+            border: 1px solid rgba(245, 158, 11, 0.25);
+            border-radius: 12px;
+            padding: 1rem 1.25rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            gap: 0.75rem;
+            align-items: flex-start;
+            font-size: 0.85rem;
+            color: var(--accent-amber);
+        }
+
+        .note-banner .icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 0.1rem; }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container { padding: 1rem; }
+            .header h1 { font-size: 1.75rem; }
+            .meta-grid { gap: 1rem; }
+            .meta-item { min-width: 130px; padding: 0.75rem 1rem; }
+            .meta-value { font-size: 1.2rem; }
+            .chart-container { height: 280px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header" id="report-header">
+            <h1 id="company-name"></h1>
+            <p style="color: var(--text-secondary); font-size: 0.95rem;">Financial Report &mdash; Screener.in Export</p>
+            <div class="meta-grid" id="meta-grid"></div>
+        </header>
+
+        <!-- Section 1: Shareholding Pattern -->
+        <section class="section" id="section-shareholding">
+            <div class="section-header">
+                <div class="section-icon blue">📊</div>
+                <div>
+                    <h2>Shareholding Pattern</h2>
+                    <div class="section-subtitle">Promoter, Institutional & Public holdings over time</div>
+                </div>
+            </div>
+            <div class="note-banner"><span class="icon">⚠️</span><span>The Screener.in export does not include shareholding pattern data. The chart below shows a <strong>derived proxy</strong> using Balance Sheet capital structure.</span></div>
+            <div class="chart-container">
+                <canvas id="chart-shareholding"></canvas>
+            </div>
+            <div class="data-table-wrapper" id="table-shareholding"></div>
+        </section>
+
+        <!-- Section 2: Equity Capital -->
+        <section class="section" id="section-equity">
+            <div class="section-header">
+                <div class="section-icon purple">💰</div>
+                <div>
+                    <h2>Equity Capital</h2>
+                    <div class="section-subtitle">Equity Share Capital over years</div>
+                </div>
+            </div>
+            <div class="chart-container">
+                <canvas id="chart-equity"></canvas>
+            </div>
+        </section>
+
+        <!-- Bonus: P&L Annual -->
+        <section class="section" id="section-pnl">
+            <div class="section-header">
+                <div class="section-icon emerald">📈</div>
+                <div>
+                    <h2>Profit &amp; Loss (Annual)</h2>
+                    <div class="section-subtitle">Revenue, expenses, and profitability trends</div>
+                </div>
+            </div>
+            <div class="chart-container">
+                <canvas id="chart-pnl"></canvas>
+            </div>
+            <div class="data-table-wrapper" id="table-pnl"></div>
+        </section>
+
+        <!-- Bonus: Quarterly -->
+        <section class="section" id="section-quarterly">
+            <div class="section-header">
+                <div class="section-icon cyan">📅</div>
+                <div>
+                    <h2>Quarterly Results</h2>
+                    <div class="section-subtitle">Recent quarterly performance</div>
+                </div>
+            </div>
+            <div class="chart-container">
+                <canvas id="chart-quarterly"></canvas>
+            </div>
+            <div class="data-table-wrapper" id="table-quarterly"></div>
+        </section>
+
+        <!-- Bonus: Balance Sheet -->
+        <section class="section" id="section-bs">
+            <div class="section-header">
+                <div class="section-icon amber">🏦</div>
+                <div>
+                    <h2>Balance Sheet</h2>
+                    <div class="section-subtitle">Assets, liabilities, and equity structure</div>
+                </div>
+            </div>
+            <div class="chart-container">
+                <canvas id="chart-bs"></canvas>
+            </div>
+            <div class="data-table-wrapper" id="table-bs"></div>
+        </section>
+
+        <!-- Price -->
+        <section class="section" id="section-price">
+            <div class="section-header">
+                <div class="section-icon blue">💹</div>
+                <div>
+                    <h2>Stock Price History</h2>
+                    <div class="section-subtitle">Historical closing prices</div>
+                </div>
+            </div>
+            <div class="chart-container">
+                <canvas id="chart-price"></canvas>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <p>Generated from Screener.in export &bull; Data as of export date</p>
+        </footer>
+    </div>
+
+    <script>
+        const DATA = {
+  "company_name": "MARUTI GLOBAL INDUSTRIES LTD",
+  "face_value": 10.0,
+  "current_price": 41.0,
+  "market_cap": 20.5,
+  "annual_pnl": {
+    "dates": [
+      "Mar 2016",
+      "Mar 2017",
+      "Mar 2018",
+      "Mar 2019",
+      "Mar 2020",
+      "Mar 2021",
+      "Mar 2022",
+      "Mar 2023",
+      "Mar 2024",
+      "Mar 2025"
+    ],
+    "rows": {
+      "sales": {
+        "label": "Sales",
+        "values": [
+          0,
+          0.49,
+          0.04,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "employee_cost": {
+        "label": "Employee Cost",
+        "values": [
+          0.04,
+          0.04,
+          0.05,
+          0.05,
+          0.08,
+          0.07,
+          0.07,
+          0.08,
+          0.08,
+          0.06
+        ]
+      },
+      "selling_admin": {
+        "label": "Selling and admin",
+        "values": [
+          0.05,
+          0.05,
+          0.08,
+          0.08,
+          0.08,
+          0.08,
+          0.09,
+          0.09,
+          0.14,
+          0.62
+        ]
+      },
+      "other_expenses": {
+        "label": "Other Expenses",
+        "values": [
+          0.02,
+          18.19,
+          0.29,
+          0.01,
+          0.01,
+          0,
+          0,
+          0.46,
+          0.01,
+          0.56
+        ]
+      },
+      "other_income": {
+        "label": "Other Income",
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          14.3
+        ]
+      },
+      "depreciation": {
+        "label": "Depreciation",
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "interest": {
+        "label": "Interest",
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "pbt": {
+        "label": "Profit before tax",
+        "values": [
+          -0.11,
+          -17.79,
+          -0.38,
+          -0.14,
+          -0.17,
+          -0.15,
+          -0.17,
+          -0.64,
+          -0.24,
+          13.01
+        ]
+      },
+      "tax": {
+        "label": "Tax",
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "net_profit": {
+        "label": "Net profit",
+        "values": [
+          -0.11,
+          -17.79,
+          -0.38,
+          -0.14,
+          -0.17,
+          -0.15,
+          -0.17,
+          -0.64,
+          -0.24,
+          13.01
+        ]
+      },
+      "dividend": {
+        "label": "Dividend Amount",
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "quarterly_pnl": {
+    "dates": [
+      "Sep 2023",
+      "Dec 2023",
+      "Mar 2024",
+      "Jun 2024",
+      "Sep 2024",
+      "Dec 2024",
+      "Mar 2025",
+      "Jun 2025",
+      "Sep 2025",
+      "Dec 2025"
+    ],
+    "rows": {
+      "sales": {
+        "label": "Sales",
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          14.3,
+          0,
+          0.8,
+          3.32,
+          6.0
+        ]
+      },
+      "expenses": {
+        "label": "Expenses",
+        "values": [
+          0.05,
+          0.05,
+          0.05,
+          0.02,
+          0.06,
+          0.08,
+          1.09,
+          0.74,
+          3.18,
+          5.97
+        ]
+      },
+      "other_income": {
+        "label": "Other Income",
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "depreciation": {
+        "label": "Depreciation",
+        "values": [
+          0,
+          0,
+          0,
+          0.04,
+          0,
+          0,
+          0,
+          0,
+          0.01,
+          0.01
+        ]
+      },
+      "interest": {
+        "label": "Interest",
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "pbt": {
+        "label": "Profit before tax",
+        "values": [
+          -0.05,
+          -0.05,
+          -0.05,
+          -0.06,
+          -0.06,
+          14.22,
+          -1.09,
+          0.06,
+          0.13,
+          0.02
+        ]
+      },
+      "tax": {
+        "label": "Tax",
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "net_profit": {
+        "label": "Net profit",
+        "values": [
+          -0.05,
+          -0.05,
+          -0.05,
+          -0.06,
+          -0.06,
+          14.22,
+          -1.09,
+          0.06,
+          0.13,
+          0.02
+        ]
+      },
+      "operating_profit": {
+        "label": "Operating Profit",
+        "values": [
+          -0.05,
+          -0.05,
+          -0.05,
+          -0.02,
+          -0.06,
+          14.22,
+          -1.09,
+          0.06,
+          0.14,
+          0.03
+        ]
+      }
+    }
+  },
+  "balance_sheet": {
+    "dates": [
+      "Mar 2016",
+      "Mar 2017",
+      "Mar 2018",
+      "Mar 2019",
+      "Mar 2020",
+      "Mar 2021",
+      "Mar 2022",
+      "Mar 2023",
+      "Mar 2024",
+      "Mar 2025"
+    ],
+    "rows": {
+      "equity_share_capital": {
+        "label": "Equity Share Capital",
+        "values": [
+          5.0,
+          5.0,
+          5.0,
+          5.0,
+          5.0,
+          5.0,
+          5.0,
+          5.0,
+          5.0,
+          5.0
+        ]
+      },
+      "reserves": {
+        "label": "Reserves",
+        "values": [
+          -19.99,
+          -37.77,
+          -38.15,
+          -38.29,
+          -38.46,
+          -38.61,
+          -38.78,
+          -39.43,
+          -39.66,
+          -26.65
+        ]
+      },
+      "borrowings": {
+        "label": "Borrowings",
+        "values": [
+          20.0,
+          20.0,
+          34.51,
+          34.56,
+          34.73,
+          34.87,
+          35.04,
+          35.18,
+          35.37,
+          21.32
+        ]
+      },
+      "other_liabilities": {
+        "label": "Other Liabilities",
+        "values": [
+          27.88,
+          26.48,
+          0.15,
+          0.24,
+          0.24,
+          0.26,
+          0.26,
+          0.3,
+          0.34,
+          0.33
+        ]
+      },
+      "total_liabilities": {
+        "label": "Total",
+        "values": [
+          32.89,
+          13.71,
+          1.51,
+          1.51,
+          1.51,
+          1.52,
+          1.52,
+          1.05,
+          1.05,
+          0
+        ]
+      },
+      "net_block": {
+        "label": "Net Block",
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "cwip": {
+        "label": "Capital Work in Progress",
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "investments": {
+        "label": "Investments",
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "other_assets": {
+        "label": "Other Assets",
+        "values": [
+          32.89,
+          13.71,
+          1.51,
+          1.51,
+          1.51,
+          1.52,
+          1.52,
+          1.05,
+          1.05,
+          0
+        ]
+      },
+      "total_assets": {
+        "label": "Total",
+        "values": [
+          32.89,
+          13.71,
+          1.51,
+          1.51,
+          1.51,
+          1.52,
+          1.52,
+          1.05,
+          1.05,
+          0
+        ]
+      },
+      "receivables": {
+        "label": "Receivables",
+        "values": [
+          12.68,
+          12.03,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "inventory": {
+        "label": "Inventory",
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "cash_bank": {
+        "label": "Cash & Bank",
+        "values": [
+          0.02,
+          0.02,
+          0,
+          0.01,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "num_shares": {
+        "label": "No. of Equity Shares",
+        "values": [
+          5000300.0,
+          5000300.0,
+          5000300.0,
+          5000300.0,
+          5000300.0,
+          5000300.0,
+          5000300.0,
+          5000300.0,
+          5000300.0,
+          5000300.0
+        ]
+      },
+      "face_value_bs": {
+        "label": "Face value",
+        "values": [
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0,
+          10.0
+        ]
+      }
+    }
+  },
+  "cash_flow": {
+    "dates": [
+      "Mar 2016",
+      "Mar 2017",
+      "Mar 2018",
+      "Mar 2019",
+      "Mar 2020",
+      "Mar 2021",
+      "Mar 2022",
+      "Mar 2023",
+      "Mar 2024",
+      "Mar 2025"
+    ],
+    "rows": {
+      "operating": {
+        "label": "Cash from Operating Activity",
+        "values": [
+          0,
+          -26.28,
+          11.75,
+          -0.04,
+          -0.17,
+          -0.14,
+          -0.17,
+          -0.14,
+          -0.19,
+          14.06
+        ]
+      },
+      "investing": {
+        "label": "Cash from Investing Activity",
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "financing": {
+        "label": "Cash from Financing Activity",
+        "values": [
+          0,
+          26.28,
+          -11.77,
+          0.05,
+          0.17,
+          0.14,
+          0.17,
+          0.14,
+          0.19,
+          -14.06
+        ]
+      },
+      "net": {
+        "label": "Net Cash Flow",
+        "values": [
+          0,
+          0,
+          -0.02,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "price": {
+    "dates": [
+      "Mar 2016",
+      "Mar 2017",
+      "Mar 2018",
+      "Mar 2019",
+      "Mar 2020",
+      "Mar 2021",
+      "Mar 2022",
+      "Mar 2023",
+      "Mar 2024",
+      "Mar 2025"
+    ],
+    "values": [
+      1.7,
+      3.61,
+      3.3,
+      3.24,
+      1.81,
+      1.5,
+      5.86,
+      6.8,
+      8.4,
+      21.55
+    ]
+  }
+};
+        const SHAREHOLDING = null;
+
+        // --- Chart.js defaults ---
+        Chart.defaults.color = '#94a3b8';
+        Chart.defaults.borderColor = 'rgba(42, 53, 80, 0.5)';
+        Chart.defaults.font.family = "'Inter', sans-serif";
+        Chart.defaults.plugins.tooltip.backgroundColor = '#1a2234';
+        Chart.defaults.plugins.tooltip.borderColor = '#2a3550';
+        Chart.defaults.plugins.tooltip.borderWidth = 1;
+        Chart.defaults.plugins.tooltip.cornerRadius = 8;
+        Chart.defaults.plugins.tooltip.padding = 12;
+
+        // --- Populate Header ---
+        document.getElementById('company-name').textContent = DATA.company_name;
+
+        const metaGrid = document.getElementById('meta-grid');
+        const metaItems = [
+            { label: 'Current Price', value: DATA.current_price ? '₹' + DATA.current_price : 'N/A' },
+            { label: 'Market Cap', value: DATA.market_cap ? '₹' + DATA.market_cap + ' Cr' : 'N/A' },
+            { label: 'Face Value', value: DATA.face_value ? '₹' + DATA.face_value : 'N/A' },
+        ];
+        metaItems.forEach(item => {
+            const div = document.createElement('div');
+            div.className = 'meta-item';
+            div.innerHTML = `<div class="meta-label">${item.label}</div><div class="meta-value">${item.value}</div>`;
+            metaGrid.appendChild(div);
+        });
+
+        // --- Helper: create gradient ---
+        function createGradient(ctx, color, alpha1 = 0.3, alpha2 = 0) {
+            const gradient = ctx.createLinearGradient(0, 0, 0, 350);
+            gradient.addColorStop(0, color.replace('1)', alpha1 + ')'));
+            gradient.addColorStop(1, color.replace('1)', alpha2 + ')'));
+            return gradient;
+        }
+
+        // --- Colors ---
+        const colors = {
+            blue: 'rgba(59, 130, 246, 1)',
+            purple: 'rgba(139, 92, 246, 1)',
+            cyan: 'rgba(6, 182, 212, 1)',
+            emerald: 'rgba(16, 185, 129, 1)',
+            amber: 'rgba(245, 158, 11, 1)',
+            rose: 'rgba(244, 63, 94, 1)',
+            pink: 'rgba(236, 72, 153, 1)',
+        };
+
+        // --- Section 1: Shareholding Pattern ---
+        (function() {
+            const ctx = document.getElementById('chart-shareholding').getContext('2d');
+
+            if (SHAREHOLDING && SHAREHOLDING.rows && SHAREHOLDING.rows.length > 0) {
+                // ── Real shareholding data from Playwright scrape ──
+                const quarters = SHAREHOLDING.quarters || [];
+                const colorPalette = [colors.blue, colors.purple, colors.emerald, colors.cyan, colors.amber, colors.rose, colors.pink];
+
+                const datasets = SHAREHOLDING.rows.map((row, i) => {
+                    const c = colorPalette[i % colorPalette.length];
+                    return {
+                        label: row.label,
+                        data: row.values.slice(0, quarters.length),
+                        borderColor: c,
+                        backgroundColor: createGradient(ctx, c, 0.15, 0),
+                        fill: false,
+                        tension: 0.4,
+                        pointRadius: 4,
+                        pointHoverRadius: 6,
+                        borderWidth: 2.5,
+                    };
+                });
+
+                new Chart(ctx, {
+                    type: 'line',
+                    data: { labels: quarters, datasets },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { position: 'top', labels: { usePointStyle: true, padding: 20 } },
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                max: 100,
+                                ticks: { callback: v => v + '%' },
+                                grid: { color: 'rgba(42, 53, 80, 0.3)' },
+                            },
+                            x: { grid: { display: false } },
+                        },
+                    },
+                });
+
+                // Build shareholding table
+                if (typeof buildTable === 'function') {
+                    buildTable('table-shareholding', quarters,
+                        SHAREHOLDING.rows.map(r => ({ key: r.label, label: r.label, values: r.values.slice(0, quarters.length) })));
+                }
+            } else {
+                // ── Fallback: Derived proxy from Balance Sheet ──
+                const bs = DATA.balance_sheet;
+                const dates = bs.dates.filter(d => d);
+                const equity = bs.rows.equity_share_capital.values;
+                const borrowings = bs.rows.borrowings.values;
+                const otherLiab = bs.rows.other_liabilities.values;
+
+                const promoter = [], institutional = [], publicH = [];
+                for (let i = 0; i < dates.length; i++) {
+                    const total = Math.abs(equity[i]) + Math.abs(borrowings[i]) + Math.abs(otherLiab[i]);
+                    if (total > 0) {
+                        promoter.push(+((Math.abs(equity[i]) / total * 100).toFixed(2)));
+                        institutional.push(+((Math.abs(borrowings[i]) / total * 100).toFixed(2)));
+                        publicH.push(+((Math.abs(otherLiab[i]) / total * 100).toFixed(2)));
+                    } else {
+                        promoter.push(0); institutional.push(0); publicH.push(0);
+                    }
+                }
+
+                new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: dates,
+                        datasets: [
+                            { label: 'Equity Capital %', data: promoter, borderColor: colors.blue, backgroundColor: createGradient(ctx, colors.blue, 0.2, 0), fill: true, tension: 0.4, pointRadius: 4, pointHoverRadius: 6, borderWidth: 2.5 },
+                            { label: 'Borrowings %', data: institutional, borderColor: colors.purple, backgroundColor: createGradient(ctx, colors.purple, 0.2, 0), fill: true, tension: 0.4, pointRadius: 4, pointHoverRadius: 6, borderWidth: 2.5 },
+                            { label: 'Other Liabilities %', data: publicH, borderColor: colors.emerald, backgroundColor: createGradient(ctx, colors.emerald, 0.2, 0), fill: true, tension: 0.4, pointRadius: 4, pointHoverRadius: 6, borderWidth: 2.5 },
+                        ]
+                    },
+                    options: {
+                        responsive: true, maintainAspectRatio: false,
+                        plugins: { legend: { position: 'top', labels: { usePointStyle: true, padding: 20 } } },
+                        scales: {
+                            y: { beginAtZero: true, max: 100, ticks: { callback: v => v + '%' }, grid: { color: 'rgba(42, 53, 80, 0.3)' } },
+                            x: { grid: { display: false } },
+                        },
+                    },
+                });
+            }
+        })();
+
+        // --- Section 2: Equity Capital ---
+        (function() {
+            const bs = DATA.balance_sheet;
+            const dates = bs.dates.filter(d => d);
+            const equityVals = bs.rows.equity_share_capital.values.slice(0, dates.length);
+
+            const ctx = document.getElementById('chart-equity').getContext('2d');
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: dates,
+                    datasets: [{
+                        label: 'Equity Share Capital (Cr)',
+                        data: equityVals,
+                        borderColor: colors.purple,
+                        backgroundColor: createGradient(ctx, colors.purple, 0.25, 0),
+                        fill: true,
+                        tension: 0.4,
+                        pointRadius: 5,
+                        pointHoverRadius: 8,
+                        borderWidth: 3,
+                        pointBackgroundColor: colors.purple,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'top', labels: { usePointStyle: true, padding: 20 } },
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: { callback: v => '₹' + v + ' Cr' },
+                            grid: { color: 'rgba(42, 53, 80, 0.3)' },
+                        },
+                        x: { grid: { display: false } },
+                    },
+                },
+            });
+        })();
+
+        // --- P&L Annual ---
+        (function() {
+            const pnl = DATA.annual_pnl;
+            const dates = pnl.dates.filter(d => d);
+            const ctx = document.getElementById('chart-pnl').getContext('2d');
+
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: dates,
+                    datasets: [
+                        {
+                            label: 'Sales',
+                            data: pnl.rows.sales.values.slice(0, dates.length),
+                            borderColor: colors.cyan,
+                            backgroundColor: 'transparent',
+                            tension: 0.4,
+                            pointRadius: 4,
+                            borderWidth: 2.5,
+                        },
+                        {
+                            label: 'Net Profit',
+                            data: pnl.rows.net_profit.values.slice(0, dates.length),
+                            borderColor: colors.emerald,
+                            backgroundColor: createGradient(ctx, colors.emerald, 0.15, 0),
+                            fill: true,
+                            tension: 0.4,
+                            pointRadius: 4,
+                            borderWidth: 2.5,
+                        },
+                        {
+                            label: 'Other Income',
+                            data: pnl.rows.other_income.values.slice(0, dates.length),
+                            borderColor: colors.amber,
+                            backgroundColor: 'transparent',
+                            tension: 0.4,
+                            pointRadius: 4,
+                            borderWidth: 2,
+                            borderDash: [5, 5],
+                        },
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'top', labels: { usePointStyle: true, padding: 20 } },
+                    },
+                    scales: {
+                        y: {
+                            ticks: { callback: v => '₹' + v + ' Cr' },
+                            grid: { color: 'rgba(42, 53, 80, 0.3)' },
+                        },
+                        x: { grid: { display: false } },
+                    },
+                },
+            });
+
+            // Table
+            const tableKeys = ['sales', 'employee_cost', 'selling_admin', 'other_expenses',
+                               'other_income', 'depreciation', 'interest', 'pbt', 'tax', 'net_profit'];
+            const labels = ['Sales', 'Employee Cost', 'Selling & Admin', 'Other Expenses',
+                           'Other Income', 'Depreciation', 'Interest', 'Profit Before Tax', 'Tax', 'Net Profit'];
+            buildTable('table-pnl', dates, tableKeys.map((k, i) => ({ key: k, label: labels[i], values: pnl.rows[k].values.slice(0, dates.length) })));
+        })();
+
+        // --- Quarterly ---
+        (function() {
+            const qtr = DATA.quarterly_pnl;
+            const dates = qtr.dates.filter(d => d);
+            const ctx = document.getElementById('chart-quarterly').getContext('2d');
+
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: dates,
+                    datasets: [
+                        {
+                            label: 'Sales',
+                            data: qtr.rows.sales.values.slice(0, dates.length),
+                            backgroundColor: 'rgba(6, 182, 212, 0.7)',
+                            borderColor: colors.cyan,
+                            borderWidth: 1,
+                            borderRadius: 4,
+                        },
+                        {
+                            label: 'Net Profit',
+                            data: qtr.rows.net_profit.values.slice(0, dates.length),
+                            backgroundColor: 'rgba(16, 185, 129, 0.7)',
+                            borderColor: colors.emerald,
+                            borderWidth: 1,
+                            borderRadius: 4,
+                        },
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'top', labels: { usePointStyle: true, padding: 20 } },
+                    },
+                    scales: {
+                        y: {
+                            ticks: { callback: v => '₹' + v + ' Cr' },
+                            grid: { color: 'rgba(42, 53, 80, 0.3)' },
+                        },
+                        x: { grid: { display: false } },
+                    },
+                },
+            });
+
+            const tableKeys = ['sales', 'expenses', 'operating_profit', 'depreciation', 'pbt', 'net_profit'];
+            const labels = ['Sales', 'Expenses', 'Operating Profit', 'Depreciation', 'Profit Before Tax', 'Net Profit'];
+            buildTable('table-quarterly', dates, tableKeys.map((k, i) => ({ key: k, label: labels[i], values: qtr.rows[k].values.slice(0, dates.length) })));
+        })();
+
+        // --- Balance Sheet ---
+        (function() {
+            const bs = DATA.balance_sheet;
+            const dates = bs.dates.filter(d => d);
+            const ctx = document.getElementById('chart-bs').getContext('2d');
+
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: dates,
+                    datasets: [
+                        {
+                            label: 'Equity',
+                            data: bs.rows.equity_share_capital.values.slice(0, dates.length),
+                            backgroundColor: 'rgba(59, 130, 246, 0.7)',
+                            borderColor: colors.blue,
+                            borderWidth: 1,
+                            borderRadius: 4,
+                            stack: 'stack1',
+                        },
+                        {
+                            label: 'Reserves',
+                            data: bs.rows.reserves.values.slice(0, dates.length),
+                            backgroundColor: 'rgba(244, 63, 94, 0.7)',
+                            borderColor: colors.rose,
+                            borderWidth: 1,
+                            borderRadius: 4,
+                            stack: 'stack1',
+                        },
+                        {
+                            label: 'Borrowings',
+                            data: bs.rows.borrowings.values.slice(0, dates.length),
+                            backgroundColor: 'rgba(245, 158, 11, 0.7)',
+                            borderColor: colors.amber,
+                            borderWidth: 1,
+                            borderRadius: 4,
+                            stack: 'stack1',
+                        },
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'top', labels: { usePointStyle: true, padding: 20 } },
+                    },
+                    scales: {
+                        y: {
+                            ticks: { callback: v => '₹' + v + ' Cr' },
+                            grid: { color: 'rgba(42, 53, 80, 0.3)' },
+                        },
+                        x: { grid: { display: false } },
+                    },
+                },
+            });
+
+            const tableKeys = ['equity_share_capital', 'reserves', 'borrowings', 'other_liabilities',
+                               'total_liabilities', 'other_assets', 'total_assets', 'cash_bank'];
+            const labels = ['Equity Share Capital', 'Reserves', 'Borrowings', 'Other Liabilities',
+                           'Total Liabilities', 'Other Assets', 'Total Assets', 'Cash & Bank'];
+            buildTable('table-bs', dates, tableKeys.map((k, i) => ({ key: k, label: labels[i], values: bs.rows[k].values.slice(0, dates.length) })));
+        })();
+
+        // --- Price ---
+        (function() {
+            const dates = DATA.price.dates.filter(d => d);
+            const vals = DATA.price.values.slice(0, dates.length);
+            const ctx = document.getElementById('chart-price').getContext('2d');
+
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: dates,
+                    datasets: [{
+                        label: 'Stock Price (₹)',
+                        data: vals,
+                        borderColor: colors.amber,
+                        backgroundColor: createGradient(ctx, colors.amber, 0.2, 0),
+                        fill: true,
+                        tension: 0.4,
+                        pointRadius: 5,
+                        pointHoverRadius: 8,
+                        borderWidth: 3,
+                        pointBackgroundColor: colors.amber,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'top', labels: { usePointStyle: true, padding: 20 } },
+                    },
+                    scales: {
+                        y: {
+                            ticks: { callback: v => '₹' + v },
+                            grid: { color: 'rgba(42, 53, 80, 0.3)' },
+                        },
+                        x: { grid: { display: false } },
+                    },
+                },
+            });
+        })();
+
+        // --- Helper: Build data table ---
+        function buildTable(containerId, dates, rows) {
+            const container = document.getElementById(containerId);
+            let html = '<table><thead><tr><th>Narration</th>';
+            dates.forEach(d => { html += `<th>${d}</th>`; });
+            html += '</tr></thead><tbody>';
+
+            rows.forEach(row => {
+                html += `<tr><td>${row.label}</td>`;
+                row.values.forEach(v => {
+                    const cls = v > 0 ? 'val-positive' : (v < 0 ? 'val-negative' : '');
+                    html += `<td class="${cls}">${v !== 0 ? v.toFixed(2) : '—'}</td>`;
+                });
+                html += '</tr>';
+            });
+
+            html += '</tbody></table>';
+            container.innerHTML = html;
+        }
+    </script>
+</body>
+</html>

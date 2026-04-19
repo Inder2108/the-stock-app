@@ -1,0 +1,13 @@
+{
+    "name": "screener-playwright-scraper",
+    "version": "1.0.0",
+    "description": "Playwright scraper for Screener.in - extracts shareholding patterns and export data",
+    "type": "module",
+    "scripts": {
+        "scrape": "npx playwright test screener-scraper.spec.js --headed",
+        "scrape:headless": "npx playwright test screener-scraper.spec.js"
+    },
+    "dependencies": {
+        "@playwright/test": "^1.52.0"
+    }
+}

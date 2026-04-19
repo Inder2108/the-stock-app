@@ -1,0 +1,537 @@
+{
+  "company": "Billionbrains Garage Ventures Ltd",
+  "stockCode": "GROWW",
+  "scrapedAt": "2026-04-18T12:52:37.747Z",
+  "quarterly": {
+    "headers": [
+      "Dec 2024",
+      "Jun 2025",
+      "Sep 2025",
+      "Dec 2025"
+    ],
+    "rows": [
+      {
+        "label": "Sales +",
+        "values": [
+          802,
+          676,
+          623,
+          688,
+          785
+        ]
+      },
+      {
+        "label": "Expenses +",
+        "values": [
+          390,
+          -201,
+          266,
+          265,
+          280
+        ]
+      },
+      {
+        "label": "Operating Profit",
+        "values": [
+          412,
+          876,
+          357,
+          423,
+          505
+        ]
+      },
+      {
+        "label": "OPM %",
+        "values": [
+          51,
+          130,
+          57,
+          61,
+          64
+        ]
+      },
+      {
+        "label": "Other Income +",
+        "values": [
+          35,
+          35,
+          41,
+          68,
+          76
+        ]
+      },
+      {
+        "label": "Interest",
+        "values": [
+          1,
+          1,
+          0,
+          0,
+          1
+        ]
+      },
+      {
+        "label": "Depreciation",
+        "values": [
+          5,
+          6,
+          6,
+          6,
+          7
+        ]
+      },
+      {
+        "label": "Profit before tax",
+        "values": [
+          441,
+          905,
+          392,
+          485,
+          573
+        ]
+      },
+      {
+        "label": "Tax %",
+        "values": [
+          25,
+          25,
+          22,
+          27,
+          25
+        ]
+      },
+      {
+        "label": "Net Profit +",
+        "values": [
+          330,
+          677,
+          306,
+          354,
+          428
+        ]
+      },
+      {
+        "label": "EPS in Rs",
+        "values": [
+          10.6,
+          18.53,
+          1.46,
+          0.59,
+          0.69
+        ]
+      },
+      {
+        "label": "Raw PDF",
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "profit_loss": {
+    "headers": [
+      "Mar 2023",
+      "Mar 2024",
+      "Mar 2025"
+    ],
+    "rows": [
+      {
+        "label": "Sales +",
+        "values": [
+          186,
+          1012,
+          2113,
+          2909
+        ]
+      },
+      {
+        "label": "Expenses +",
+        "values": [
+          424,
+          580,
+          1703,
+          900
+        ]
+      },
+      {
+        "label": "Operating Profit",
+        "values": [
+          -238,
+          432,
+          411,
+          2008
+        ]
+      },
+      {
+        "label": "OPM %",
+        "values": [
+          -128,
+          43,
+          19,
+          69
+        ]
+      },
+      {
+        "label": "Other Income +",
+        "values": [
+          0,
+          9,
+          -1338,
+          2
+        ]
+      },
+      {
+        "label": "Interest",
+        "values": [
+          0,
+          2,
+          3,
+          2
+        ]
+      },
+      {
+        "label": "Depreciation",
+        "values": [
+          3,
+          12,
+          18,
+          21
+        ]
+      },
+      {
+        "label": "Profit before tax",
+        "values": [
+          -241,
+          427,
+          -947,
+          1987
+        ]
+      },
+      {
+        "label": "Tax %",
+        "values": [
+          0,
+          5,
+          10,
+          25
+        ]
+      },
+      {
+        "label": "Net Profit +",
+        "values": [
+          -241,
+          406,
+          -1042,
+          1492
+        ]
+      },
+      {
+        "label": "EPS in Rs",
+        "values": [
+          -2157.83,
+          59.55,
+          -153.01,
+          8.16
+        ]
+      },
+      {
+        "label": "Dividend Payout %",
+        "values": [
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "balance_sheet": {
+    "headers": [
+      "Mar 2023",
+      "Mar 2024",
+      "Mar 2025",
+      "Sep 2025"
+    ],
+    "rows": [
+      {
+        "label": "Equity Capital",
+        "values": [
+          0.11,
+          21,
+          21,
+          366,
+          1198
+        ]
+      },
+      {
+        "label": "Reserves",
+        "values": [
+          2465,
+          2980,
+          1971,
+          3606,
+          5128
+        ]
+      },
+      {
+        "label": "Borrowings +",
+        "values": [
+          0,
+          73,
+          64,
+          60,
+          7
+        ]
+      },
+      {
+        "label": "Other Liabilities +",
+        "values": [
+          139,
+          131,
+          2299,
+          210,
+          699
+        ]
+      },
+      {
+        "label": "Total Liabilities",
+        "values": [
+          2605,
+          3205,
+          4355,
+          4241,
+          7033
+        ]
+      },
+      {
+        "label": "Fixed Assets +",
+        "values": [
+          9,
+          41,
+          29,
+          31,
+          23
+        ]
+      },
+      {
+        "label": "CWIP",
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "label": "Investments",
+        "values": [
+          852,
+          1785,
+          2210,
+          3325,
+          4923
+        ]
+      },
+      {
+        "label": "Other Assets +",
+        "values": [
+          1744,
+          1379,
+          2116,
+          886,
+          2086
+        ]
+      },
+      {
+        "label": "Total Assets",
+        "values": [
+          2605,
+          3205,
+          4355,
+          4241,
+          7033
+        ]
+      }
+    ]
+  },
+  "cash_flow": {
+    "headers": [
+      "Mar 2023",
+      "Mar 2024",
+      "Mar 2025"
+    ],
+    "rows": [
+      {
+        "label": "Cash from Operating Activity +",
+        "values": [
+          -397,
+          351,
+          503,
+          -23
+        ]
+      },
+      {
+        "label": "Cash from Investing Activity +",
+        "values": [
+          -1482,
+          -211,
+          -600,
+          -330
+        ]
+      },
+      {
+        "label": "Cash from Financing Activity +",
+        "values": [
+          1875,
+          -5,
+          12,
+          395
+        ]
+      },
+      {
+        "label": "Net Cash Flow",
+        "values": [
+          -4,
+          135,
+          -85,
+          41
+        ]
+      },
+      {
+        "label": "Free Cash Flow",
+        "values": [
+          -405,
+          340,
+          498,
+          -37
+        ]
+      },
+      {
+        "label": "CFO/OP",
+        "values": [
+          163,
+          87,
+          166,
+          86
+        ]
+      }
+    ]
+  },
+  "ratios": {
+    "headers": [
+      "Mar 2023",
+      "Mar 2024",
+      "Mar 2025"
+    ],
+    "rows": [
+      {
+        "label": "Debtor Days",
+        "values": [
+          277,
+          106,
+          119,
+          36
+        ]
+      },
+      {
+        "label": "Inventory Days",
+        "values": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "label": "Days Payable",
+        "values": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "label": "Cash Conversion Cycle",
+        "values": [
+          277,
+          106,
+          119,
+          36
+        ]
+      },
+      {
+        "label": "Working Capital Days",
+        "values": [
+          236,
+          161,
+          -146,
+          44
+        ]
+      },
+      {
+        "label": "ROCE %",
+        "values": [
+          0,
+          15,
+          15,
+          65
+        ]
+      }
+    ]
+  },
+  "shareholding": {
+    "headers": [
+      "Mar 2026"
+    ],
+    "rows": [
+      {
+        "label": "Promoters +",
+        "values": [
+          27.81,
+          27.38
+        ]
+      },
+      {
+        "label": "FIIs +",
+        "values": [
+          3.13,
+          2.51
+        ]
+      },
+      {
+        "label": "DIIs +",
+        "values": [
+          4.92,
+          5.92
+        ]
+      },
+      {
+        "label": "Public +",
+        "values": [
+          64.13,
+          62.88
+        ]
+      },
+      {
+        "label": "Others +",
+        "values": [
+          0,
+          1.31
+        ]
+      },
+      {
+        "label": "No. of Shareholders",
+        "values": [
+          771434,
+          706904
+        ]
+      }
+    ]
+  }
+}

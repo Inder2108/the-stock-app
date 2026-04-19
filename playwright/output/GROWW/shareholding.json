@@ -1,0 +1,51 @@
+{
+  "company": "Billionbrains Garage Ventures Ltd",
+  "stockCode": "GROWW",
+  "quarters": [
+    "Mar 2026"
+  ],
+  "rows": [
+    {
+      "label": "Promoters +",
+      "values": [
+        27.81,
+        27.38
+      ]
+    },
+    {
+      "label": "FIIs +",
+      "values": [
+        3.13,
+        2.51
+      ]
+    },
+    {
+      "label": "DIIs +",
+      "values": [
+        4.92,
+        5.92
+      ]
+    },
+    {
+      "label": "Public +",
+      "values": [
+        64.13,
+        62.88
+      ]
+    },
+    {
+      "label": "Others +",
+      "values": [
+        0,
+        1.31
+      ]
+    },
+    {
+      "label": "No. of Shareholders",
+      "values": [
+        771434,
+        706904
+      ]
+    }
+  ]
+}

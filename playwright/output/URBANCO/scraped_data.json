@@ -1,0 +1,606 @@
+{
+  "company": "Urban Company Ltd",
+  "stockCode": "URBANCO",
+  "scrapedAt": "2026-04-18T12:56:30.110Z",
+  "quarterly": {
+    "headers": [
+      "Dec 2024",
+      "Jun 2025",
+      "Sep 2025",
+      "Dec 2025"
+    ],
+    "rows": [
+      {
+        "label": "Sales +",
+        "values": [
+          187,
+          190,
+          269,
+          270,
+          261
+        ]
+      },
+      {
+        "label": "Expenses +",
+        "values": [
+          192,
+          189,
+          269,
+          343,
+          304
+        ]
+      },
+      {
+        "label": "Operating Profit",
+        "values": [
+          -5,
+          2,
+          0,
+          -73,
+          -42
+        ]
+      },
+      {
+        "label": "OPM %",
+        "values": [
+          -3,
+          1,
+          0,
+          -27,
+          -16
+        ]
+      },
+      {
+        "label": "Other Income +",
+        "values": [
+          31,
+          32,
+          35,
+          37,
+          41
+        ]
+      },
+      {
+        "label": "Interest",
+        "values": [
+          3,
+          3,
+          3,
+          3,
+          3
+        ]
+      },
+      {
+        "label": "Depreciation",
+        "values": [
+          8,
+          8,
+          9,
+          10,
+          11
+        ]
+      },
+      {
+        "label": "Profit before tax",
+        "values": [
+          14,
+          23,
+          24,
+          -49,
+          -15
+        ]
+      },
+      {
+        "label": "Tax %",
+        "values": [
+          0,
+          -929,
+          -5,
+          0,
+          0
+        ]
+      },
+      {
+        "label": "Net Profit +",
+        "values": [
+          14,
+          239,
+          25,
+          -49,
+          -15
+        ]
+      },
+      {
+        "label": "EPS in Rs",
+        "values": [
+          735.63,
+          12220.17,
+          0.51,
+          -0.34,
+          -0.11
+        ]
+      },
+      {
+        "label": "Raw PDF",
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "profit_loss": {
+    "headers": [
+      "Mar 2021",
+      "Mar 2022",
+      "Mar 2023",
+      "Mar 2024",
+      "Mar 2025"
+    ],
+    "rows": [
+      {
+        "label": "Sales +",
+        "values": [
+          211,
+          239,
+          298,
+          425,
+          572,
+          783
+        ]
+      },
+      {
+        "label": "Expenses +",
+        "values": [
+          367,
+          456,
+          758,
+          659,
+          658,
+          789
+        ]
+      },
+      {
+        "label": "Operating Profit",
+        "values": [
+          -157,
+          -216,
+          -460,
+          -234,
+          -86,
+          -6
+        ]
+      },
+      {
+        "label": "OPM %",
+        "values": [
+          -74,
+          -90,
+          -155,
+          -55,
+          -15,
+          -1
+        ]
+      },
+      {
+        "label": "Other Income +",
+        "values": [
+          46,
+          42,
+          89,
+          106,
+          116,
+          128
+        ]
+      },
+      {
+        "label": "Interest",
+        "values": [
+          8,
+          10,
+          8,
+          7,
+          9,
+          10
+        ]
+      },
+      {
+        "label": "Depreciation",
+        "values": [
+          19,
+          24,
+          25,
+          27,
+          32,
+          32
+        ]
+      },
+      {
+        "label": "Profit before tax",
+        "values": [
+          -138,
+          -207,
+          -404,
+          -161,
+          -11,
+          79
+        ]
+      },
+      {
+        "label": "Tax %",
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          -268
+        ]
+      },
+      {
+        "label": "Net Profit +",
+        "values": [
+          -138,
+          -207,
+          -404,
+          -161,
+          -11,
+          290
+        ]
+      },
+      {
+        "label": "EPS in Rs",
+        "values": [
+          -10468.49,
+          -12417.96,
+          -21858.38,
+          -8722.16,
+          -604.21,
+          5.92
+        ]
+      },
+      {
+        "label": "Dividend Payout %",
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "balance_sheet": {
+    "headers": [
+      "Mar 2021",
+      "Mar 2022",
+      "Mar 2023",
+      "Mar 2024",
+      "Mar 2025",
+      "Sep 2025"
+    ],
+    "rows": [
+      {
+        "label": "Equity Capital",
+        "values": [
+          0.01,
+          0.02,
+          0.02,
+          0.02,
+          0.02,
+          49,
+          144
+        ]
+      },
+      {
+        "label": "Reserves",
+        "values": [
+          653,
+          517,
+          1725,
+          1661,
+          1695,
+          2202,
+          2604
+        ]
+      },
+      {
+        "label": "Borrowings +",
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          100,
+          119,
+          134
+        ]
+      },
+      {
+        "label": "Other Liabilities +",
+        "values": [
+          178,
+          182,
+          199,
+          248,
+          183,
+          219,
+          313
+        ]
+      },
+      {
+        "label": "Total Liabilities",
+        "values": [
+          832,
+          699,
+          1924,
+          1908,
+          1979,
+          2589,
+          3195
+        ]
+      },
+      {
+        "label": "Fixed Assets +",
+        "values": [
+          126,
+          90,
+          82,
+          114,
+          108,
+          125,
+          145
+        ]
+      },
+      {
+        "label": "CWIP",
+        "values": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "label": "Investments",
+        "values": [
+          508,
+          459,
+          1109,
+          1357,
+          1174,
+          1573,
+          1591
+        ]
+      },
+      {
+        "label": "Other Assets +",
+        "values": [
+          198,
+          150,
+          732,
+          438,
+          697,
+          890,
+          1458
+        ]
+      },
+      {
+        "label": "Total Assets",
+        "values": [
+          832,
+          699,
+          1924,
+          1908,
+          1979,
+          2589,
+          3195
+        ]
+      }
+    ]
+  },
+  "cash_flow": {
+    "headers": [
+      "Mar 2021",
+      "Mar 2022",
+      "Mar 2023",
+      "Mar 2024",
+      "Mar 2025"
+    ],
+    "rows": [
+      {
+        "label": "Cash from Operating Activity +",
+        "values": [
+          0,
+          -109,
+          -226,
+          -124,
+          3,
+          97
+        ]
+      },
+      {
+        "label": "Cash from Investing Activity +",
+        "values": [
+          0,
+          56,
+          -1168,
+          159,
+          17,
+          -260
+        ]
+      },
+      {
+        "label": "Cash from Financing Activity +",
+        "values": [
+          0,
+          -21,
+          1385,
+          -23,
+          -28,
+          167
+        ]
+      },
+      {
+        "label": "Net Cash Flow",
+        "values": [
+          0,
+          -74,
+          -10,
+          12,
+          -8,
+          4
+        ]
+      },
+      {
+        "label": "Free Cash Flow",
+        "values": [
+          0,
+          -113,
+          -234,
+          -135,
+          -3,
+          87
+        ]
+      },
+      {
+        "label": "CFO/OP",
+        "values": [
+          0,
+          50,
+          49,
+          53,
+          -8,
+          -1601
+        ]
+      }
+    ]
+  },
+  "ratios": {
+    "headers": [
+      "Mar 2021",
+      "Mar 2022",
+      "Mar 2023",
+      "Mar 2024",
+      "Mar 2025"
+    ],
+    "rows": [
+      {
+        "label": "Debtor Days",
+        "values": [
+          1,
+          27,
+          4,
+          3,
+          9,
+          8
+        ]
+      },
+      {
+        "label": "Inventory Days",
+        "values": [
+          91,
+          0,
+          0,
+          0,
+          0,
+          92
+        ]
+      },
+      {
+        "label": "Days Payable",
+        "values": [
+          192,
+          0,
+          0,
+          0,
+          0,
+          368
+        ]
+      },
+      {
+        "label": "Cash Conversion Cycle",
+        "values": [
+          -101,
+          27,
+          4,
+          3,
+          9,
+          -268
+        ]
+      },
+      {
+        "label": "Working Capital Days",
+        "values": [
+          -52,
+          -97,
+          -75,
+          -6,
+          4,
+          -50
+        ]
+      },
+      {
+        "label": "ROCE %",
+        "values": [
+          0,
+          -34,
+          -36,
+          -9,
+          0,
+          4
+        ]
+      }
+    ]
+  },
+  "shareholding": {
+    "headers": [
+      "Dec 2025"
+    ],
+    "rows": [
+      {
+        "label": "Promoters +",
+        "values": [
+          20.44,
+          20.29
+        ]
+      },
+      {
+        "label": "FIIs +",
+        "values": [
+          67.36,
+          65.63
+        ]
+      },
+      {
+        "label": "DIIs +",
+        "values": [
+          6.13,
+          5.7
+        ]
+      },
+      {
+        "label": "Public +",
+        "values": [
+          6.08,
+          8.39
+        ]
+      },
+      {
+        "label": "No. of Shareholders",
+        "values": [
+          213240,
+          209972
+        ]
+      }
+    ]
+  }
+}

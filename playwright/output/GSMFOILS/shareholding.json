@@ -1,0 +1,62 @@
+{
+  "company": "GSM Foils Ltd",
+  "stockCode": "GSMFOILS",
+  "quarters": [
+    "Dec 2024",
+    "Mar 2025",
+    "Jun 2025",
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026"
+  ],
+  "rows": [
+    {
+      "label": "Promoters +",
+      "values": [
+        73.14,
+        73.14,
+        73.14,
+        73.14,
+        66,
+        66.54,
+        66.54
+      ]
+    },
+    {
+      "label": "DIIs +",
+      "values": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1.16,
+        1.82
+      ]
+    },
+    {
+      "label": "Public +",
+      "values": [
+        26.86,
+        26.86,
+        26.86,
+        26.86,
+        33,
+        32.3,
+        31.64
+      ]
+    },
+    {
+      "label": "No. of Shareholders",
+      "values": [
+        450,
+        531,
+        521,
+        730,
+        1150,
+        1375,
+        1360
+      ]
+    }
+  ]
+}

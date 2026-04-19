@@ -1,0 +1,44 @@
+{
+  "company": "Urban Company Ltd",
+  "stockCode": "URBANCO",
+  "quarters": [
+    "Dec 2025"
+  ],
+  "rows": [
+    {
+      "label": "Promoters +",
+      "values": [
+        20.44,
+        20.29
+      ]
+    },
+    {
+      "label": "FIIs +",
+      "values": [
+        67.36,
+        65.63
+      ]
+    },
+    {
+      "label": "DIIs +",
+      "values": [
+        6.13,
+        5.7
+      ]
+    },
+    {
+      "label": "Public +",
+      "values": [
+        6.08,
+        8.39
+      ]
+    },
+    {
+      "label": "No. of Shareholders",
+      "values": [
+        213240,
+        209972
+      ]
+    }
+  ]
+}

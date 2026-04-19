@@ -1,5 +1,5 @@
 import { test } from '@playwright/test';
-import credentials from '../credentials';
+import credentials from '../SimpleScreening/credentials';
 
 test('Get the CMP and PE for watchlist companies', async ({ page }) => {
   await page.goto('https://www.screener.in/');

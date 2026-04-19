@@ -1,0 +1,74 @@
+{
+  "company": "KRN Heat Exchanger and Refrigeration Ltd",
+  "stockCode": "consolidated",
+  "quarters": [
+    "Dec 2024",
+    "Mar 2025",
+    "Jun 2025",
+    "Sep 2025",
+    "Dec 2025",
+    "Mar 2026"
+  ],
+  "rows": [
+    {
+      "label": "Promoters +",
+      "values": [
+        70.79,
+        70.79,
+        70.79,
+        70.79,
+        70.79,
+        70.79,
+        70.79
+      ]
+    },
+    {
+      "label": "FIIs +",
+      "values": [
+        4.05,
+        1.98,
+        1.21,
+        2.35,
+        5.46,
+        5.31,
+        6.66
+      ]
+    },
+    {
+      "label": "DIIs +",
+      "values": [
+        7.46,
+        8.18,
+        6.28,
+        6.06,
+        6.21,
+        6.35,
+        6.39
+      ]
+    },
+    {
+      "label": "Public +",
+      "values": [
+        17.69,
+        19.05,
+        21.72,
+        20.8,
+        17.53,
+        17.56,
+        16.16
+      ]
+    },
+    {
+      "label": "No. of Shareholders",
+      "values": [
+        87558,
+        73898,
+        85306,
+        82769,
+        75244,
+        83766,
+        83713
+      ]
+    }
+  ]
+}

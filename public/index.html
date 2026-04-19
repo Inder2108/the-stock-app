@@ -1,12 +1,72 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
-    <title>Stock Portfolio</title>
+    <title>Stock Screener — Company Dashboard</title>
+    <meta name="description" content="Multi-company stock screening dashboard with financial analytics">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
 </head>
+
 <body>
-    <div id="root"></div>
+    <div class="app-layout">
+        <!-- Left Sidebar: Company List -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-title-row">
+                    <div class="sidebar-title">📊 Stock Screener</div>
+                    <button class="btn-icon" id="settings-btn" title="Settings">⚙️</button>
+                </div>
+                <form class="add-form" id="add-form">
+                    <input type="text" id="add-url" placeholder="screener.in/company/CODE/" autocomplete="off">
+                    <button type="submit" class="btn btn-primary" id="add-btn">+ Add</button>
+                </form>
+            </div>
+            <div class="company-list" id="company-list">
+                <!-- Populated by JS -->
+            </div>
+        </aside>
+
+        <!-- Right Panel: Company Detail -->
+        <main class="main-content" id="main-content">
+            <div class="empty-state" id="empty-state">
+                <div class="icon">📈</div>
+                <h3>Select a Company</h3>
+                <p>Choose a company from the list or add a new one to view its financial reports.</p>
+            </div>
+            <div id="detail-container" style="display:none;"></div>
+        </main>
+    </div>
+
+    <!-- Loading overlay -->
+    <div class="loading-overlay hidden" id="loading">
+        <div style="text-align:center;">
+            <div class="spinner"></div>
+            <div class="loading-text" id="loading-text">Loading...</div>
+        </div>
+    </div>
+
+    <!-- Settings Panel (slide-in from right) -->
+    <div class="settings-overlay hidden" id="settings-overlay"></div>
+    <aside class="settings-panel hidden" id="settings-panel">
+        <div class="settings-header">
+            <h2>⚙️ Color Settings</h2>
+            <button class="btn-icon settings-close" id="settings-close">✕</button>
+        </div>
+        <div class="settings-body" id="settings-body">
+            <!-- Color sections populated by JS -->
+        </div>
+        <div class="settings-footer">
+            <button class="btn btn-reset" id="settings-reset">↺ Reset to Defaults</button>
+        </div>
+    </aside>
+
+    <script src="/app.js"></script>
 </body>
+
 </html>
